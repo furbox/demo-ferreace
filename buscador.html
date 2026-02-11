@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ace Hardware - Buscador de Productos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .search-input:focus {
+            outline: 3px solid #ff9900;
+            outline-offset: 0;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .filter-checkbox:checked + label {
+            background-color: #ff9900;
+            color: white;
+            border-color: #ff9900;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        .focus\:not-sr-only:focus {
+            clip: auto;
+            width: auto;
+            height: auto;
+            margin: 0;
+            white-space: normal;
+        }
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            outline: none;
+        }
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ff9900;
+            cursor: pointer;
+        }
+        .range-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ff9900;
+            cursor: pointer;
+            border: none;
+        }
+        .quick-filter-btn {
+            transition: all 0.2s ease;
+        }
+        .quick-filter-btn.active {
+            background-color: #ff9900;
+            color: white;
+            border-color: #ff9900;
+        }
+        .quick-filter-btn:hover:not(.active) {
+            background-color: #fef3c7;
+        }
+        .view-toggle-btn.active {
+            background-color: #ff9900;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-orange-500 text-white px-4 py-2 rounded-lg z-50">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Header -->
+    <header class="bg-gray-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="px-4 py-3">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="store-location-logo-colored.svg" alt="Ace Hardware Logo" class="h-8 w-auto">
+                    <div class="hidden md:block">
+                        <p class="font-bold text-sm">Ace Hardware</p>
+                        <p class="text-xs text-gray-300">Buscador</p>
+                    </div>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-2xl">
+                    <label for="search-input" class="sr-only">Buscar productos</label>
+                    <input type="search" id="search-input" name="search" autocomplete="off" placeholder="Buscar productos por nombre, marca o categoría..." aria-label="Buscar productos" class="search-input w-full px-4 py-2 text-black text-sm rounded">
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <button id="filter-toggle" class="lg:hidden p-2 hover:bg-gray-800 rounded" aria-label="Mostrar filtros">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                        </svg>
+                    </button>
+                    <span id="active-filters-count" class="hidden bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="max-w-7xl mx-auto px-4 py-6">
+        <!-- Popular Searches -->
+        <div class="mb-6 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg p-4">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🔥</span>
+                <span class="font-semibold text-gray-800 text-sm">Lo más buscado:</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button class="popular-search-btn px-3 py-1.5 bg-white border border-orange-200 rounded-full text-sm font-medium text-gray-700 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors" data-term="taladro">
+                    Taladro
+                </button>
+                <button class="popular-search-btn px-3 py-1.5 bg-white border border-orange-200 rounded-full text-sm font-medium text-gray-700 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors" data-term="cemento">
+                    Cemento
+                </button>
+                <button class="popular-search-btn px-3 py-1.5 bg-white border border-orange-200 rounded-full text-sm font-medium text-gray-700 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors" data-term="pintura">
+                    Pintura
+                </button>
+                <button class="popular-search-btn px-3 py-1.5 bg-white border border-orange-200 rounded-full text-sm font-medium text-gray-700 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors" data-term="herramientas">
+                    Herramientas
+                </button>
+                <button class="popular-search-btn px-3 py-1.5 bg-white border border-orange-200 rounded-full text-sm font-medium text-gray-700 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors" data-term="led">
+                    LED
+                </button>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Filters Sidebar -->
+            <aside id="filters-sidebar" class="hidden lg:block w-64 flex-shrink-0">
+                <div class="bg-white rounded-lg p-5 shadow-md sticky top-24">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="font-bold text-lg">Filtros</h2>
+                        <button id="clear-filters" class="text-sm text-orange-600 hover:text-orange-700 font-medium">Limpiar todo</button>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-sm mb-3">Categoría</h3>
+                        <div id="category-filters" class="space-y-2">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-sm mb-3">Precio</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                            <input type="number" id="price-min" placeholder="Mín" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:border-orange-500 focus:outline-none">
+                            <span class="text-gray-400">—</span>
+                            <input type="number" id="price-max" placeholder="Máx" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:border-orange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Brands -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-sm mb-3">Marcas populares</h3>
+                        <div id="brand-filters" class="space-y-2 max-h-48 overflow-y-auto">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <!-- Special Filters -->
+                    <div>
+                        <h3 class="font-semibold text-sm mb-3">Más filtros</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="filter-free-shipping" class="filter-checkbox w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <label for="filter-free-shipping" class="ml-2 text-sm cursor-pointer">Envío gratis</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="filter-discount" class="filter-checkbox w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <label for="filter-discount" class="ml-2 text-sm cursor-pointer">Con descuento</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="filter-bestseller" class="filter-checkbox w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <label for="filter-bestseller" class="ml-2 text-sm cursor-pointer">Más vendidos</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="flex-1">
+                <!-- Results Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Productos</h1>
+                        <p id="results-count" class="text-sm text-gray-600">Cargando productos...</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <!-- View Toggle -->
+                        <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+                            <button id="view-grid" class="view-toggle-btn active p-2 hover:bg-gray-100 transition-colors" title="Vista de cuadrícula">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                                </svg>
+                            </button>
+                            <button id="view-list" class="view-toggle-btn p-2 hover:bg-gray-100 transition-colors" title="Vista de lista">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <label for="sort-select" class="text-sm text-gray-600">Ordenar por:</label>
+                        <select id="sort-select" class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none">
+                            <option value="relevance">Relevancia</option>
+                            <option value="price-asc">Precio: Menor a Mayor</option>
+                            <option value="price-desc">Precio: Mayor a Menor</option>
+                            <option value="name-asc">Nombre: A a Z</option>
+                            <option value="name-desc">Nombre: Z a A</option>
+                            <option value="discount">Mayor descuento</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button class="quick-filter-btn px-4 py-2 bg-white border-2 border-gray-200 rounded-full text-sm font-medium text-gray-700 flex items-center gap-1.5" data-filter="discount">
+                        <span>✨</span>
+                        <span>Ofertas</span>
+                    </button>
+                    <button class="quick-filter-btn px-4 py-2 bg-white border-2 border-gray-200 rounded-full text-sm font-medium text-gray-700 flex items-center gap-1.5" data-filter="free-shipping">
+                        <span>🚚</span>
+                        <span>Envío gratis</span>
+                    </button>
+                    <button class="quick-filter-btn px-4 py-2 bg-white border-2 border-gray-200 rounded-full text-sm font-medium text-gray-700 flex items-center gap-1.5" data-filter="bestseller">
+                        <span>🔥</span>
+                        <span>Más vendidos</span>
+                    </button>
+                    <button class="quick-filter-btn px-4 py-2 bg-white border-2 border-gray-200 rounded-full text-sm font-medium text-gray-700 flex items-center gap-1.5" data-filter="under-500">
+                        <span>⚡</span>
+                        <span>Menos de $500</span>
+                    </button>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <!-- No Results Message -->
+                <div id="no-results" class="hidden text-center py-16">
+                    <div class="text-6xl mb-4">🔍</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">No encontramos productos</h3>
+                    <p class="text-gray-600 mb-4">Intenta con otros términos o filtros</p>
+                    <button id="reset-search" class="bg-orange-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                        Limpiar búsqueda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <a href="index.html" class="inline-flex items-center gap-2 text-sm hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Volver a demos
+            </a>
+            <p class="text-xs text-gray-500 mt-4">
+                Propuesta de rediseño • 2026 • Basado en datos reales de Intelisis
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let allProducts = [];
+        let filteredProducts = [];
+        let filters = {
+            search: '',
+            categories: [],
+            brands: [],
+            priceMin: null,
+            priceMax: null,
+            freeShipping: false,
+            discount: false,
+            bestseller: false
+        };
+        let currentView = 'grid'; // 'grid' or 'list'
+        let quickFilter = null; // 'discount', 'free-shipping', 'bestseller', 'under-500'
+
+        // Load products from JSON
+        async function loadProducts() {
+            try {
+                const response = await fetch('products.json');
+                allProducts = await response.json();
+                filteredProducts = [...allProducts];
+                initializeFilters();
+                renderProducts();
+                updateResultsCount();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                document.getElementById('products-grid').innerHTML = `
+                    <div class="col-span-full text-center py-16">
+                        <div class="text-6xl mb-4">⚠️</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Error al cargar productos</h3>
+                        <p class="text-gray-600">Por favor, recarga la página</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize filter options
+        function initializeFilters() {
+            // Get unique categories
+            const categories = [...new Set(allProducts.map(p => p.categoria))].sort();
+            const categoryFilters = document.getElementById('category-filters');
+            categoryFilters.innerHTML = categories.map(cat => `
+                <div class="flex items-center">
+                    <input type="checkbox" id="cat-${cat.replace(/\s+/g, '-')}" value="${cat}" class="filter-category w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                    <label for="cat-${cat.replace(/\s+/g, '-')}" class="ml-2 text-sm cursor-pointer">${cat}</label>
+                </div>
+            `).join('');
+
+            // Get unique brands (limit to top 10)
+            const brandCounts = {};
+            allProducts.forEach(p => {
+                brandCounts[p.marca] = (brandCounts[p.marca] || 0) + 1;
+            });
+            const topBrands = Object.entries(brandCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10)
+                .map(entry => entry[0]);
+            
+            const brandFilters = document.getElementById('brand-filters');
+            brandFilters.innerHTML = topBrands.map(brand => `
+                <div class="flex items-center">
+                    <input type="checkbox" id="brand-${brand.replace(/\s+/g, '-')}" value="${brand}" class="filter-brand w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                    <label for="brand-${brand.replace(/\s+/g, '-')}" class="ml-2 text-sm cursor-pointer">${brand}</label>
+                </div>
+            `).join('');
+
+            // Add event listeners
+            document.querySelectorAll('.filter-category').forEach(cb => {
+                cb.addEventListener('change', updateFilters);
+            });
+            document.querySelectorAll('.filter-brand').forEach(cb => {
+                cb.addEventListener('change', updateFilters);
+            });
+        }
+
+        // Update filters
+        function updateFilters() {
+            filters.search = document.getElementById('search-input').value.toLowerCase();
+            filters.categories = Array.from(document.querySelectorAll('.filter-category:checked')).map(cb => cb.value);
+            filters.brands = Array.from(document.querySelectorAll('.filter-brand:checked')).map(cb => cb.value);
+            filters.priceMin = document.getElementById('price-min').value ? parseFloat(document.getElementById('price-min').value) : null;
+            filters.priceMax = document.getElementById('price-max').value ? parseFloat(document.getElementById('price-max').value) : null;
+            filters.freeShipping = document.getElementById('filter-free-shipping').checked;
+            filters.discount = document.getElementById('filter-discount').checked;
+            filters.bestseller = document.getElementById('filter-bestseller').checked;
+
+            applyFilters();
+            updateActiveFiltersCount();
+        }
+
+        // Apply filters to products
+        function applyFilters() {
+            filteredProducts = allProducts.filter(product => {
+                // Search filter
+                if (filters.search && !product.nombre.toLowerCase().includes(filters.search) && 
+                    !product.marca.toLowerCase().includes(filters.search) &&
+                    !product.categoria.toLowerCase().includes(filters.search)) {
+                    return false;
+                }
+
+                // Category filter
+                if (filters.categories.length > 0 && !filters.categories.includes(product.categoria)) {
+                    return false;
+                }
+
+                // Brand filter
+                if (filters.brands.length > 0 && !filters.brands.includes(product.marca)) {
+                    return false;
+                }
+
+                // Price filter
+                if (filters.priceMin !== null && product.precio < filters.priceMin) {
+                    return false;
+                }
+                if (filters.priceMax !== null && product.precio > filters.priceMax) {
+                    return false;
+                }
+
+                // Special filters
+                if (filters.freeShipping && !product.envio_gratis) {
+                    return false;
+                }
+                if (filters.discount && !product.descuento) {
+                    return false;
+                }
+                if (filters.bestseller && !product.mas_vendido) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Apply sorting
+            const sortBy = document.getElementById('sort-select').value;
+            sortProducts(sortBy);
+            
+            renderProducts();
+            updateResultsCount();
+        }
+
+        // Sort products
+        function sortProducts(sortBy) {
+            switch(sortBy) {
+                case 'price-asc':
+                    filteredProducts.sort((a, b) => a.precio - b.precio);
+                    break;
+                case 'price-desc':
+                    filteredProducts.sort((a, b) => b.precio - a.precio);
+                    break;
+                case 'name-asc':
+                    filteredProducts.sort((a, b) => a.nombre.localeCompare(b.nombre));
+                    break;
+                case 'name-desc':
+                    filteredProducts.sort((a, b) => b.nombre.localeCompare(a.nombre));
+                    break;
+                case 'discount':
+                    filteredProducts.sort((a, b) => (b.descuento || 0) - (a.descuento || 0));
+                    break;
+                default: // relevance
+                    // Keep original order
+                    break;
+            }
+        }
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            if (currentView === 'grid') {
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+                grid.innerHTML = filteredProducts.map(product => `
+                    <article class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="${product.imagen}" alt="${product.nombre}" class="w-full aspect-square object-cover">
+                            ${product.descuento ? `<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">-${product.descuento}%</span>` : ''}
+                            ${product.mas_vendido ? `<span class="absolute top-2 right-2 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">Más vendido</span>` : ''}
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-orange-600 font-semibold mb-1">${product.categoria}</p>
+                            <h3 class="font-semibold text-sm text-gray-900 mb-2 line-clamp-2">${product.nombre}</h3>
+                            <p class="text-xs text-gray-500 mb-2">${product.marca}</p>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-lg font-bold text-gray-900">$${product.precio.toFixed(2)}</span>
+                                ${product.precio_original ? `<span class="text-xs text-gray-400 line-through">$${product.precio_original.toFixed(2)}</span>` : ''}
+                            </div>
+                            ${product.envio_gratis ? '<p class="text-xs text-green-600 font-medium">Envío gratis</p>' : '<p class="text-xs text-gray-500">+ envío</p>'}
+                        </div>
+                    </article>
+                `).join('');
+            } else {
+                grid.className = 'flex flex-col gap-4';
+                grid.innerHTML = filteredProducts.map(product => `
+                    <article class="product-card bg-white rounded-lg overflow-hidden shadow-md flex flex-col sm:flex-row">
+                        <div class="relative sm:w-48 flex-shrink-0">
+                            <img src="${product.imagen}" alt="${product.nombre}" class="w-full h-48 sm:h-full object-cover">
+                            ${product.descuento ? `<span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">-${product.descuento}%</span>` : ''}
+                            ${product.mas_vendido ? `<span class="absolute top-2 right-2 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">Más vendido</span>` : ''}
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs text-orange-600 font-semibold mb-1">${product.categoria}</p>
+                                <h3 class="font-semibold text-lg text-gray-900 mb-2">${product.nombre}</h3>
+                                <p class="text-sm text-gray-500 mb-3">Marca: ${product.marca}</p>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="text-2xl font-bold text-gray-900">$${product.precio.toFixed(2)}</span>
+                                    ${product.precio_original ? `<span class="text-sm text-gray-400 line-through">$${product.precio_original.toFixed(2)}</span>` : ''}
+                                </div>
+                                <div class="flex items-center gap-4 text-sm">
+                                    ${product.envio_gratis ? '<span class="text-green-600 font-medium">🚚 Envío gratis</span>' : '<span class="text-gray-500">+ envío</span>'}
+                                    <span class="text-gray-500">Stock: ${product.stock} unidades</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex gap-2">
+                                <button class="flex-1 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+                                    Agregar al carrito
+                                </button>
+                                <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+        }
+
+        // Update results count
+        function updateResultsCount() {
+            const count = document.getElementById('results-count');
+            count.textContent = `${filteredProducts.length} producto${filteredProducts.length !== 1 ? 's' : ''}`;
+        }
+
+        // Handle popular search
+        function handlePopularSearch(term) {
+            document.getElementById('search-input').value = term;
+            updateFilters();
+        }
+
+        // Handle quick filter
+        function handleQuickFilter(filterType) {
+            // Reset all quick filter buttons
+            document.querySelectorAll('.quick-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // If clicking the same filter, deactivate it
+            if (quickFilter === filterType) {
+                quickFilter = null;
+                // Reset special filters
+                filters.discount = false;
+                filters.freeShipping = false;
+                filters.bestseller = false;
+                filters.priceMax = null;
+            } else {
+                quickFilter = filterType;
+                // Activate the button
+                document.querySelector(`.quick-filter-btn[data-filter="${filterType}"]`).classList.add('active');
+                
+                // Reset all special filters first
+                filters.discount = false;
+                filters.freeShipping = false;
+                filters.bestseller = false;
+                filters.priceMax = null;
+                
+                // Apply the selected filter
+                switch(filterType) {
+                    case 'discount':
+                        filters.discount = true;
+                        break;
+                    case 'free-shipping':
+                        filters.freeShipping = true;
+                        break;
+                    case 'bestseller':
+                        filters.bestseller = true;
+                        break;
+                    case 'under-500':
+                        filters.priceMax = 500;
+                        break;
+                }
+            }
+            
+            applyFilters();
+        }
+
+        // Switch view mode
+        function switchViewMode(mode) {
+            currentView = mode;
+            const grid = document.getElementById('products-grid');
+            
+            // Update button states
+            document.getElementById('view-grid').classList.toggle('active', mode === 'grid');
+            document.getElementById('view-list').classList.toggle('active', mode === 'list');
+            
+            // Update grid class
+            if (mode === 'grid') {
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+            } else {
+                grid.className = 'flex flex-col gap-4';
+            }
+            
+            renderProducts();
+        }
+
+        // Update active filters count
+        function updateActiveFiltersCount() {
+            let count = 0;
+            if (filters.search) count++;
+            if (filters.categories.length > 0) count++;
+            if (filters.brands.length > 0) count++;
+            if (filters.priceMin !== null || filters.priceMax !== null) count++;
+            if (filters.freeShipping) count++;
+            if (filters.discount) count++;
+            if (filters.bestseller) count++;
+
+            const badge = document.getElementById('active-filters-count');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            document.getElementById('search-input').value = '';
+            document.querySelectorAll('.filter-category').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.filter-brand').forEach(cb => cb.checked = false);
+            document.getElementById('price-min').value = '';
+            document.getElementById('price-max').value = '';
+            document.getElementById('filter-free-shipping').checked = false;
+            document.getElementById('filter-discount').checked = false;
+            document.getElementById('filter-bestseller').checked = false;
+            document.getElementById('sort-select').value = 'relevance';
+
+            // Reset quick filters
+            document.querySelectorAll('.quick-filter-btn').forEach(btn => btn.classList.remove('active'));
+            quickFilter = null;
+
+            filters = {
+                search: '',
+                categories: [],
+                brands: [],
+                priceMin: null,
+                priceMax: null,
+                freeShipping: false,
+                discount: false,
+                bestseller: false
+            };
+
+            filteredProducts = [...allProducts];
+            renderProducts();
+            updateResultsCount();
+            updateActiveFiltersCount();
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', loadProducts);
+
+        document.getElementById('search-input').addEventListener('input', debounce(updateFilters, 300));
+        document.getElementById('price-min').addEventListener('input', debounce(updateFilters, 300));
+        document.getElementById('price-max').addEventListener('input', debounce(updateFilters, 300));
+        document.getElementById('filter-free-shipping').addEventListener('change', updateFilters);
+        document.getElementById('filter-discount').addEventListener('change', updateFilters);
+        document.getElementById('filter-bestseller').addEventListener('change', updateFilters);
+        document.getElementById('sort-select').addEventListener('change', () => {
+            const sortBy = document.getElementById('sort-select').value;
+            sortProducts(sortBy);
+            renderProducts();
+        });
+        document.getElementById('clear-filters').addEventListener('click', clearAllFilters);
+        document.getElementById('reset-search').addEventListener('click', clearAllFilters);
+
+        // Mobile filter toggle
+        document.getElementById('filter-toggle').addEventListener('click', () => {
+            const sidebar = document.getElementById('filters-sidebar');
+            sidebar.classList.toggle('hidden');
+        });
+
+        // Popular search buttons
+        document.querySelectorAll('.popular-search-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                handlePopularSearch(btn.dataset.term);
+            });
+        });
+
+        // Quick filter buttons
+        document.querySelectorAll('.quick-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                handleQuickFilter(btn.dataset.filter);
+            });
+        });
+
+        // View toggle buttons
+        document.getElementById('view-grid').addEventListener('click', () => switchViewMode('grid'));
+        document.getElementById('view-list').addEventListener('click', () => switchViewMode('list'));
+
+        // Debounce utility
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>

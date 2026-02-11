@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ace Hardware - Demo Amazon Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .search-input:focus {
+            outline: 3px solid #ff9900;
+            outline-offset: 0;
+        }
+        .star-rating {
+            color: #ffa41c;
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .product-card:hover {
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+        .product-card {
+            transition: box-shadow 0.2s ease;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        .focus\:not-sr-only:focus {
+            clip: auto;
+            width: auto;
+            height: auto;
+            margin: 0;
+            white-space: normal;
+        }
+        h3, h4 {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-orange-500 text-white px-4 py-2 rounded-lg z-50">
+        Saltar al contenido principal
+    </a>
+    
+    <!-- Top Banner -->
+    <div class="bg-gray-900 text-gray-300 text-xs py-1 px-4 text-center">
+        <span class="text-orange-400 font-semibold">🔥 OFERTAS ESPECIALES</span> • Envío gratis en pedidos mayores a $999 • Entrega en Mérida
+    </div>
+
+    <!-- Header Amazon Style -->
+    <header class="bg-gray-900 text-white">
+        <!-- Main Header -->
+        <div class="px-4 py-2">
+            <div class="max-w-7xl mx-auto flex items-center gap-4 flex-wrap">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <img src="store-location-logo-colored.svg" alt="Ace Hardware Logo" class="h-8 w-auto">
+                    <div class="hidden md:block">
+                        <p class="font-bold text-sm">Ace Hardware</p>
+                        <p class="text-xs text-gray-300">Mérida</p>
+                    </div>
+                </a>
+
+                <!-- Location -->
+                <div class="hidden md:flex items-center gap-1 text-sm cursor-pointer hover:outline hover:outline-1 hover:outline-white p-2 rounded">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <div>
+                        <p class="text-gray-400 text-xs">Entregar en</p>
+                        <p class="font-semibold text-sm">Mérida 97000</p>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-3xl flex">
+                    <label for="category-select" class="sr-only">Categoría</label>
+                    <select id="category-select" class="bg-gray-200 text-gray-700 text-sm px-2 py-2 rounded-l border-0 cursor-pointer hover:bg-gray-300">
+                        <option>Todas las categorías</option>
+                        <option>Ferretería</option>
+                        <option>Pintura y Limpieza</option>
+                        <option>Herramientas</option>
+                        <option>Eléctrico</option>
+                        <option>Plomería</option>
+                        <option>Hogar y Mascotas</option>
+                        <option>Jardín</option>
+                    </select>
+                    <label for="search-input" class="sr-only">Buscar productos</label>
+                    <input type="search" id="search-input" name="search" autocomplete="off" placeholder="Buscar productos en Ace Hardware…" aria-label="Buscar productos" class="search-input flex-1 px-4 py-2 text-black text-sm">
+                    <button type="button" aria-label="Buscar" class="bg-orange-400 hover:bg-orange-500 px-4 py-2 rounded-r">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- Login -->
+                    <a href="#" class="hidden sm:block text-sm hover:outline hover:outline-1 hover:outline-white p-2 rounded" aria-label="Cuenta y listas">
+                        <p class="text-xs">Hola, identifícate</p>
+                        <p class="font-semibold">Cuenta y listas</p>
+                    </a>
+
+                    <!-- Orders -->
+                    <a href="#" class="hidden sm:block text-sm hover:outline hover:outline-1 hover:outline-white p-2 rounded" aria-label="Devoluciones y pedidos">
+                        <p class="text-xs">Devoluciones</p>
+                        <p class="font-semibold">y pedidos</p>
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="#" class="flex items-center gap-1 bg-gray-800 hover:bg-gray-700 px-3 py-2 rounded" aria-label="Carrito de compras (0 artículos)">
+                        <div class="relative">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            <span class="absolute -top-2 -right-2 bg-orange-400 text-gray-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                        </div>
+                        <span class="hidden sm:inline font-semibold text-sm">Carrito</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub Navigation -->
+        <div class="bg-gray-800 px-4 py-2">
+            <div class="max-w-7xl mx-auto flex items-center gap-4 text-sm overflow-x-auto">
+            <button aria-label="Mostrar todas las categorías" class="flex items-center gap-1 hover:outline hover:outline-1 hover:outline-white p-1 rounded whitespace-nowrap">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                Todo
+            </button>
+            <a href="#ferreteria" class="hover:underline whitespace-nowrap">Ferretería</a>
+            <a href="#pintura" class="hover:underline whitespace-nowrap">Pintura y Limpieza</a>
+            <a href="#herramientas" class="hover:underline whitespace-nowrap">Herramientas</a>
+            <a href="#electronico" class="hover:underline whitespace-nowrap">Eléctrico</a>
+            <a href="#plomeria" class="hover:underline whitespace-nowrap">Plomería</a>
+            <a href="#hogar" class="hover:underline whitespace-nowrap">Hogar y Mascotas</a>
+            <a href="#jardin" class="hover:underline whitespace-nowrap">Jardín</a>
+            <a href="#automotriz" class="hover:underline whitespace-nowrap text-orange-400 font-semibold">Ofertas</a>
+        </div>
+    </header>
+
+    <!-- Hero Carousel (Static) -->
+    <section class="bg-gradient-to-r from-gray-800 to-gray-900 py-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-lg p-8 text-white flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-semibold mb-1">OFERTAS DE LA SEMANA</p>
+                    <h2 class="text-3xl font-bold mb-2">Hasta 40% de descuento</h2>
+                    <p class="text-lg mb-4">En herramientas de poder y eléctrico</p>
+                    <a href="#herramientas" class="bg-white text-gray-900 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 inline-block">
+                        Ver ofertas
+                    </a>
+                </div>
+                <div class="text-8xl">🔧</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <main id="main-content" class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Ferretería Section -->
+        <section id="ferreteria" class="mb-12">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold">Ferretería</h3>
+                <a href="#" class="text-orange-600 hover:text-orange-700 text-sm font-semibold">Ver más →</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow relative">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" alt="Tornillos Hexagonales Acero Inoxidable" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <span class="absolute bottom-16 left-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">¡Solo quedan 5!</span>
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Tornillos Hexagonales Acero Inoxidable</h4>
+                    <div class="text-xs text-gray-500 mb-2">Pioneer</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$128.45</span>
+                        <span class="text-xs text-gray-500 line-through">$150.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-14%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(42)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 51%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $370.55 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=400&h=400&fit=crop" alt="Tuercas" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Tuercas Hexagonales 1/4" Zincado</h4>
+                    <div class="text-xs text-gray-500 mb-2">Würth</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$89.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(128)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 9%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $910.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=400&fit=crop" alt="Taladro" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Taladro Percutor 20V Profesional</h4>
+                    <div class="text-xs text-gray-500 mb-2">DeWalt</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$2,450.00</span>
+                        <span class="text-xs text-gray-500 line-through">$2,890.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-15%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(256)</span></div>
+                    <p class="text-xs text-orange-600 mt-1">Más vendido</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p class="text-xs text-green-600 font-medium mt-1">✓ Envío gratis incluido</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow relative">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" alt="Cemento" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <span class="absolute bottom-16 left-4 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">¡Solo quedan 8!</span>
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Mezcla Cemento 50kg Premium</h4>
+                    <div class="text-xs text-gray-500 mb-2">Cementos Apasco</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$285.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(89)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 29%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $714.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&h=400&fit=crop" alt="Escalera Telescópica Aluminio 5m" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Escalera Telescópica Aluminio 5m</h4>
+                    <div class="text-xs text-gray-500 mb-2">Werner</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$3,200.00</span>
+                        <span class="text-xs text-gray-500 line-through">$3,800.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-16%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(64)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p class="text-xs text-green-600 font-medium mt-1">✓ Envío gratis incluido</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pintura Section -->
+        <section id="pintura" class="mb-12">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold">Pintura y Limpieza</h3>
+                <a href="#" class="text-orange-600 hover:text-orange-700 text-sm font-semibold">Ver más →</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&h=400&fit=crop" alt="Pintura" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Pintura Vinílica Blanca 20L Premium</h4>
+                    <div class="text-xs text-gray-500 mb-2">Comex</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$856.00</span>
+                        <span class="text-xs text-gray-500 line-through">$995.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-14%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(312)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 86%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $143.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=400&h=400&fit=crop" alt="Limpiador" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Limpiador Multiuso Concentrado 4L</h4>
+                    <div class="text-xs text-gray-500 mb-2">Pine Sol</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$145.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(67)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 15%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $854.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a?w=400&h=400&fit=crop" alt="Esmalte Alquídico Negro 1L" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Esmalte Alquídico Negro 1L</h4>
+                    <div class="text-xs text-gray-500 mb-2">Berel</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$98.50</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(45)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 10%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $900.50 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow relative">
+                    <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400&h=400&fit=crop" alt="Sellador" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <span class="absolute bottom-16 left-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">¡Solo quedan 4!</span>
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Sellador de Pisos Acrílico 4L</h4>
+                    <div class="text-xs text-gray-500 mb-2">Bojack</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$245.00</span>
+                        <span class="text-xs text-gray-500 line-through">$289.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-15%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(198)</span></div>
+                    <p class="text-xs text-orange-600 mt-1">Más vendido</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 25%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $754.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1595814433015-e6f5ce69614e?w=400&h=400&fit=crop" alt="Thinner" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Thinner Acrílico 1L Profesional</h4>
+                    <div class="text-xs text-gray-500 mb-2">Comex</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$68.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(23)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 7%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $931.00 para envío gratis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Herramientas Section -->
+        <section id="herramientas" class="mb-12">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold">Herramientas</h3>
+                <a href="#" class="text-orange-600 hover:text-orange-700 text-sm font-semibold">Ver más →</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow relative">
+                    <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=400&fit=crop" alt="Juego de Llaves Mixtas 12pz Profesional" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <span class="absolute bottom-16 left-4 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">¡Solo quedan 3!</span>
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Juego de Llaves Mixtas 12pz Profesional</h4>
+                    <div class="text-xs text-gray-500 mb-2">Stanley</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$1,289.00</span>
+                        <span class="text-xs text-gray-500 line-through">$1,520.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-15%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(184)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p class="text-xs text-green-600 font-medium mt-1">✓ Envío gratis incluido</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=400&fit=crop" alt="Destornillador Phillips #2 Acero" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Destornillador Phillips #2 Acero</h4>
+                    <div class="text-xs text-gray-500 mb-2">Pioneer</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$45.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(56)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 5%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $954.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=400&fit=crop" alt="Sierra Circular 7-1/4\" 1500W" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Sierra Circular 7-1/4" 1500W</h4>
+                    <div class="text-xs text-gray-500 mb-2">Makita</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$3,450.00</span>
+                        <span class="text-xs text-gray-500 line-through">$4,100.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-16%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(298)</span></div>
+                    <p class="text-xs text-orange-600 mt-1">Más vendido</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p class="text-xs text-green-600 font-medium mt-1">✓ Envío gratis incluido</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1578269174936-2709b6aeb913?w=400&h=400&fit=crop" alt="Martillo" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Martillo Mango de Fibra 16oz</h4>
+                    <div class="text-xs text-gray-500 mb-2">Stanley</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$128.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(72)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 13%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $871.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=400&fit=crop" alt="Cinta Métrica 8m Automática" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Cinta Métrica 8m Automática</h4>
+                    <div class="text-xs text-gray-500 mb-2">Komelon</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$185.00</span>
+                        <span class="text-xs text-gray-500 line-through">$215.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-14%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(145)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 19%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $814.00 para envío gratis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eléctrico Section -->
+        <section id="electronico" class="mb-12">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold">Eléctrico</h3>
+                <a href="#" class="text-orange-600 hover:text-orange-700 text-sm font-semibold">Ver más →</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=400&fit=crop" alt="Foco LED" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Foco LED 12W Luz Cálida Pack 4pz</h4>
+                    <div class="text-xs text-gray-500 mb-2">Philips</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$185.00</span>
+                        <span class="text-xs text-gray-500 line-through">$225.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-18%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(89)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 19%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $814.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow relative">
+                    <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=400&h=400&fit=crop" alt="Extensión" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <span class="absolute bottom-16 left-4 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">¡Solo quedan 7!</span>
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Extensión Eléctrica 10m 4 Contactos</h4>
+                    <div class="text-xs text-gray-500 mb-2">Leviton</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$268.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(134)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 27%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $731.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=400&fit=crop" alt="Multímetro" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Multímetro Digital Auto Rango</h4>
+                    <div class="text-xs text-gray-500 mb-2">Extech</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$485.00</span>
+                        <span class="text-xs text-gray-500 line-through">$550.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-12%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(267)</span></div>
+                    <p class="text-xs text-orange-600 mt-1">Más vendido</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 49%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $514.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" alt="Contacto Duplex 15A Beige" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Contacto Duplex 15A Beige</h4>
+                    <div class="text-xs text-gray-500 mb-2">Leviton</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$68.00</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★☆ <span class="text-gray-500">(38)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 7%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $931.00 para envío gratis</p>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg p-4 hover:shadow-lg transition-shadow relative">
+                    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=400&fit=crop" alt="Baterías" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover rounded-lg mb-3">
+                    <span class="absolute bottom-16 left-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">¡Solo quedan 2!</span>
+                    <h4 class="text-sm font-medium text-gray-900 line-clamp-2 mb-1">Batería AA 4pz Alcalina Premium</h4>
+                    <div class="text-xs text-gray-500 mb-2">Duracell</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-lg font-bold text-gray-900">$98.00</span>
+                        <span class="text-xs text-gray-500 line-through">$115.00</span>
+                        <span class="text-xs text-red-600 font-semibold">-15%</span>
+                    </div>
+                    <div class="star-rating text-xs mb-1">★★★★★ <span class="text-gray-500">(412)</span></div>
+                    <p class="text-xs text-green-600 mt-1">Envío gratis</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full progress-bar" style="width: 10%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Te faltan $901.00 para envío gratis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="bg-gradient-to-r from-orange-500 to-red-600 rounded-lg p-8 text-white text-center mb-8">
+            <h3 class="text-2xl font-bold mb-2">¿Listo para modernizar tu e-commerce?</h3>
+            <p class="mb-4">Contáctanos para una cotización personalizada</p>
+            <a href="https://wa.me/5299990495087" target="_blank" class="bg-white text-gray-900 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 inline-block">
+                💬 Contactar por WhatsApp
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="h-10 flex items-center" aria-hidden="true">
+                        <img src="store-location-logo-colored.svg" alt="Ace Hardware Logo" class="h-10 w-auto">
+                    </div>
+                    <div>
+                        <p class="font-bold text-white">Ace Hardware</p>
+                        <p class="text-xs">Demo Amazon Style</p>
+                    </div>
+                </div>
+                <a href="index.html" class="flex items-center gap-2 text-sm hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Volver a demos
+                </a>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700 text-center text-xs">
+                <p>Propuesta de rediseño • 2026 • Basado en datos reales de Intelisis (7,903 productos)</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

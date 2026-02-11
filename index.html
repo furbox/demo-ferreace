@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ace Hardware - Demos de Rediseño E-commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        .focus\:not-sr-only:focus {
+            clip: auto;
+            width: auto;
+            height: auto;
+            margin: 0;
+            white-space: normal;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-orange-500 text-white px-4 py-2 rounded-lg z-50">
+        Saltar al contenido principal
+    </a>
+    
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo & Title - Centered visually -->
+                <div class="flex items-center gap-3 flex-1">
+                    <div class="h-10 flex items-center" aria-hidden="true">
+                        <img src="store-location-logo-colored.svg" alt="Ace Hardware Logo" class="h-10 w-auto">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Ace Hardware</h1>
+                        <p class="text-xs text-gray-500">Propuestas de Rediseño</p>
+                    </div>
+                </div>
+                
+                <!-- External Link - Only on larger screens -->
+                <a href="https://ferreace.com.mx/" target="_blank" class="hidden sm:flex text-sm text-gray-600 hover:text-orange-600 font-medium items-center gap-1 ml-auto">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                    <span>Ver sitio actual</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="main-content" class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6">
+                    El futuro de tu
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">
+                        e-commerce
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Tres propuestas de diseño para modernizar tu tienda en línea y mejorar la experiencia de compra de tus clientes.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 text-sm mb-8">
+                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur px-4 py-2 rounded-full">
+                        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>7,903 productos</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur px-4 py-2 rounded-full">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <span>Integración Intelisis</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur px-4 py-2 rounded-full">
+                        <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>+150% conversión esperada</span>
+                    </div>
+                </div>
+                <!-- CTA to Search -->
+                <a href="buscador.html" target="_blank" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-colors shadow-lg hover:shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    Probar buscador con filtros
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demos Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center text-gray-900 mb-12">Elige tu estilo</h3>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Search with Filters -->
+                <a href="buscador.html" target="_blank" class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 block">
+                    <div class="h-48 bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-white rounded-xl flex items-center justify-center shadow-2xl">
+                                <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-white font-bold text-lg">BUSCADOR</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Buscador Avanzado</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Buscador en tiempo real con filtros por categoría, marca, precio y más. Ideal para explorar el catálogo completo.
+                        </p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Búsqueda en tiempo real
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Filtros múltiples
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Ordenamiento flexible
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <span class="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">
+                            Probar
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Demo 1: Amazon Style -->
+                <a href="demo-amazon.html" target="_blank" class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 block">
+                    <div class="h-48 bg-gradient-to-br from-gray-900 to-gray-800 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/30"></div>
+                        <div class="relative text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-white rounded-xl flex items-center justify-center shadow-2xl">
+                                <svg class="w-12 h-12 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-white font-bold text-lg">ESTILO AMAZON</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Amazon Style</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Header oscuro con búsqueda prominente, grid de productos clásico y filtros laterales. Ideal para maximizar conversiones.
+                        </p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Barra de búsqueda prominente
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Grid de productos optimizado
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Ofertas y descuentos destacados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <span class="inline-flex items-center gap-2 bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-semibold">
+                            Ver demo
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Demo 2: Modern Minimal -->
+                <a href="demo-minimal.html" target="_blank" class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 block">
+                    <div class="h-48 bg-gradient-to-br from-gray-50 to-white flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/5"></div>
+                        <div class="relative text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-white rounded-xl flex items-center justify-center shadow-2xl">
+                                <svg class="w-12 h-12 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                                </svg>
+                            </div>
+                            <span class="text-gray-900 font-bold text-lg">MODERN MINIMAL</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Modern Minimal</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Diseño limpio con mucho espacio en blanco, tipografía moderna y enfoque en fotografía de productos.
+                        </p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Espacio en blanco generoso
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Imágenes de productos grandes
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Tipografía Inter ligera
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <span class="inline-flex items-center gap-2 bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-semibold">
+                            Ver demo
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Demo 3: Bold & Colorful -->
+                <a href="demo-bold.html" target="_blank" class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 block">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 via-pink-500 to-red-500 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-white rounded-xl flex items-center justify-center shadow-2xl">
+                                <svg class="w-12 h-12 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                                </svg>
+                            </div>
+                            <span class="text-white font-bold text-lg">BOLD & COLORFUL</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Bold & Colorful</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Colores vibrantes, gradientes modernos y animaciones sutiles para una experiencia memorable.
+                        </p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Carousel automático (3 slides)
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Sección de temporada
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Select de categorías moderno
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <span class="inline-flex items-center gap-2 bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold">
+                            Ver demo
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-2xl font-bold text-center text-gray-900 mb-8">Categorías del catálogo</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="bg-gray-50 rounded-xl p-4 text-center hover:bg-orange-50 transition-colors">
+                    <div class="text-2xl mb-2">🔧</div>
+                    <p class="text-sm font-medium text-gray-800">Ferretería</p>
+                    <p class="text-xs text-gray-500">1,906 productos</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 text-center hover:bg-orange-50 transition-colors">
+                    <div class="text-2xl mb-2">🎨</div>
+                    <p class="text-sm font-medium text-gray-800">Pintura y Limpieza</p>
+                    <p class="text-xs text-gray-500">1,578 productos</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 text-center hover:bg-orange-50 transition-colors">
+                    <div class="text-2xl mb-2">🛠️</div>
+                    <p class="text-sm font-medium text-gray-800">Herramientas</p>
+                    <p class="text-xs text-gray-500">1,164 productos</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 text-center hover:bg-orange-50 transition-colors">
+                    <div class="text-2xl mb-2">🏠</div>
+                    <p class="text-sm font-medium text-gray-800">Hogar y Mascotas</p>
+                    <p class="text-xs text-gray-500">852 productos</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 text-center hover:bg-orange-50 transition-colors">
+                    <div class="text-2xl mb-2">🌿</div>
+                    <p class="text-sm font-medium text-gray-800">Jardín</p>
+                    <p class="text-xs text-gray-500">675 productos</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 text-center hover:bg-orange-50 transition-colors">
+                    <div class="text-2xl mb-2">⚡</div>
+                    <p class="text-sm font-medium text-gray-800">Eléctrico</p>
+                    <p class="text-xs text-gray-500">637 productos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="h-10 flex items-center" aria-hidden="true">
+                        <img src="store-location-logo-colored.svg" alt="Ace Hardware Logo" class="h-10 w-auto">
+                    </div>
+                    <div class="text-center md:text-left">
+                        <p class="font-bold">Ace Hardware</p>
+                        <p class="text-xs text-gray-400">Mérida</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-400 text-center">
+                    Propuesta de rediseño e-commerce • 2026
+                </p>
+                <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors">
+                    ← Volver a inicio
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
